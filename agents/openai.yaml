@@ -1,0 +1,7 @@
+interface:
+  display_name: "水果调研skill"
+  short_description: "按六个固定部分调研水果品种并生成可核查来源的专业报告"
+  brand_color: "#315F4D"
+  default_prompt: "使用 $fruit-variety-research 调研一个水果品种并生成带出处标注的六部分报告。"
+policy:
+  allow_implicit_invocation: true

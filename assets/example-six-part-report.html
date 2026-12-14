@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>瑞雪苹果调研报告｜固定六部分</title>
+  <style>
+    :root{
+      --ink:#1d2925;
+      --muted:#65716c;
+      --green:#315f4d;
+      --green-dark:#1d4436;
+      --lime:#c6da82;
+      --cream:#f7f3e8;
+      --paper:#fffefa;
+      --line:#ded9cd;
+      --red:#a65040;
+      --gold:#aa8137;
+      --pale:#f0f3e8;
+    }
+    *{box-sizing:border-box}
+    html{background:#e9ebe6}
+    body{
+      margin:0;
+      background:var(--paper);
+      color:var(--ink);
+      font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
+      font-size:10pt;
+      line-height:1.72;
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
+    }
+    a{color:var(--green);text-decoration:none;border-bottom:1px solid rgba(49,95,77,.3)}
+    p{margin:0 0 7pt}
+    h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.3}
+    h2{margin:0 0 9pt;color:var(--green-dark);font-size:23pt;letter-spacing:.02em}
+    h3{margin:12pt 0 5pt;color:var(--green);font-size:12.5pt}
+    h4{margin:0 0 4pt;color:var(--green-dark);font-size:10.5pt}
+    ul,ol{margin:4pt 0 7pt 18pt;padding:0}
+    li{margin:1.5pt 0}
+    sup{font-size:7pt;color:var(--green);font-weight:700;line-height:0}
+    strong{color:var(--green-dark)}
+    .page{
+      width:210mm;
+      min-height:297mm;
+      margin:0 auto;
+      padding:13mm 14mm 12mm;
+      background:var(--paper);
+      position:relative;
+      page-break-after:always;
+    }
+    .page:last-child{page-break-after:auto}
+    .head{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border-bottom:1px solid var(--line);
+      margin-bottom:10pt;
+      padding-bottom:5pt;
+      color:var(--muted);
+      font-size:8pt;
+      letter-spacing:.05em;
+    }
+    .part{
+      display:inline-block;
+      margin-bottom:4pt;
+      color:var(--green);
+      font-size:8.5pt;
+      font-weight:700;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+    }
+    .lead{font-size:10.8pt;line-height:1.72;color:#384941;margin-bottom:10pt}
+    .small{font-size:8.3pt;line-height:1.55}
+    .muted{color:var(--muted)}
+    .pageno{
+      position:absolute;
+      right:14mm;
+      bottom:5.5mm;
+      color:#89918d;
+      font-size:8pt;
+      letter-spacing:.08em;
+    }
+    .cover{padding:0;min-height:297mm;background:var(--cream);overflow:hidden}
+    .cover-inner{
+      min-height:297mm;
+      padding:18mm 18mm 16mm;
+      position:relative;
+      background:
+        radial-gradient(circle at 92% 8%,rgba(198,218,130,.58) 0 12%,transparent 12.2%),
+        radial-gradient(circle at 100% 30%,rgba(49,95,77,.09) 0 31%,transparent 31.2%),
+        linear-gradient(145deg,#fcf9f0 0%,#f5eedf 74%,#ebe1c7 100%);
+    }
+    .cover-kicker{font-size:9pt;letter-spacing:.2em;color:var(--green);font-weight:700;margin-top:4mm}
+    .cover h1{
+      margin:15mm 0 5mm;
+      font-family:"SimSun","Songti SC","Noto Serif CJK SC",serif;
+      font-size:36pt;
+      color:var(--green-dark);
+      line-height:1.22;
+    }
+    .cover h1 span{color:var(--red)}
+    .cover-sub{width:122mm;font-size:14pt;line-height:1.65;color:#45574f}
+    .pills{display:flex;gap:7pt;flex-wrap:wrap;margin-top:14mm}
+    .pill{padding:5pt 9pt;border:1px solid rgba(49,95,77,.25);border-radius:99px;background:rgba(255,255,255,.6);color:var(--green);font-size:8.3pt}
+    .cover svg{position:absolute;right:15mm;bottom:18mm;width:56mm;height:78mm}
+    .cover-meta{position:absolute;left:18mm;bottom:18mm;font-size:9pt;line-height:1.9;color:#526159}
+    .cover-strip{position:absolute;left:0;bottom:0;width:18mm;height:73mm;background:var(--green)}
+    .cover-strip:after{
+      content:"RUIXUE";position:absolute;left:8.7mm;bottom:8mm;
+      transform:rotate(-90deg);transform-origin:left bottom;white-space:nowrap;
+      color:white;font-size:9pt;font-weight:700;letter-spacing:.32em;
+    }
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6pt;margin:8pt 0 10pt}
+    .stat{padding:7pt;border:1px solid #dce2d3;border-radius:6pt;background:var(--pale);text-align:center}
+    .stat b{display:block;color:var(--green);font-size:16pt;line-height:1.15}
+    .stat span{display:block;color:var(--muted);font-size:7.5pt;line-height:1.35}
+    .table{width:100%;border-collapse:collapse;margin:5pt 0 8pt;font-size:8.3pt;line-height:1.45}
+    .table th{padding:5pt 6pt;border:1px solid var(--green);background:var(--green);color:white;text-align:left}
+    .table td{padding:4.8pt 6pt;border:1px solid #ddd8cb;vertical-align:top}
+    .table tr:nth-child(even) td{background:#faf9f4}
+    .table .key{color:var(--green);font-weight:700}
+    .callout{padding:7pt 10pt;margin:7pt 0;border-left:4px solid var(--lime);border-radius:0 5pt 5pt 0;background:#f1f4e7;font-size:8.7pt;line-height:1.6}
+    .callout.warn{border-left-color:#e4c187;background:#fbf2e4}
+    .callout.note{border-left-color:#8eb2bc;background:#edf3f4}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:8pt}
+    .split-wide{display:grid;grid-template-columns:1.35fr .85fr;gap:9pt}
+    .card{padding:8pt 10pt;border:1px solid var(--line);border-radius:7pt;background:white}
+    .card.soft{background:var(--cream);border-color:#e3dccb}
+    .tags{display:flex;flex-wrap:wrap;gap:4pt;margin-top:5pt}
+    .tag{display:inline-block;padding:3pt 7pt;border:1px solid #d9e2c7;border-radius:99px;background:#eef2e2;color:var(--green);font-size:7.8pt}
+    .tag.warm{border-color:#ecd3bd;background:#f8eadf;color:#8a513d}
+    .bars{padding:8pt 10pt;border:1px solid var(--line);border-radius:7pt;background:white}
+    .bar-row{display:grid;grid-template-columns:45pt 1fr 45pt;gap:6pt;align-items:center;margin:5pt 0;font-size:8pt}
+    .track{height:11pt;overflow:hidden;border-radius:99px;background:#eeece4}
+    .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#93b46a,var(--green))}
+    .fill.alt{background:linear-gradient(90deg,#dbad66,var(--red))}
+    .price-run{display:grid;grid-template-columns:1fr 22pt 1fr 22pt 1fr;align-items:center;gap:2pt;margin:8pt 0}
+    .price-node{padding:7pt;border:1px solid var(--line);border-radius:7pt;background:white;text-align:center}
+    .price-node b{display:block;color:var(--green);font-size:14pt;line-height:1.2}
+    .price-node span{display:block;color:var(--muted);font-size:7.3pt;line-height:1.35}
+    .arrow{text-align:center;color:#9aa49f;font-size:15pt}
+    .swot{display:grid;grid-template-columns:1fr 1fr;gap:6pt}
+    .swot-box{padding:7pt 9pt;border:1px solid var(--line);border-radius:6pt;background:white;font-size:8.2pt;line-height:1.52}
+    .swot-box h4{font-size:9.5pt}
+    .references{font-size:8pt;line-height:1.5;padding-left:16pt}
+    .references li{margin-bottom:5pt}
+    .references a{word-break:break-all}
+    .level{display:inline-block;margin-right:3pt;padding:1pt 4pt;border-radius:3pt;font-size:6.8pt;font-weight:700;vertical-align:1pt}
+    .a{background:#e2eee2;color:var(--green)}
+    .b{background:#f6ecdc;color:#815d2d}
+    .c{background:#edf0f2;color:#5f6a70}
+    .footer-note{margin-top:8pt;padding-top:5pt;border-top:1px solid var(--line);font-size:7.5pt;line-height:1.5;color:#7a837e}
+    @media print{
+      @page{size:A4;margin:0}
+      html,body{background:white}
+      .page{margin:0}
+      a{color:inherit}
+    }
+  </style>
+</head>
+<body>
+
+  <section class="page cover">
+    <div class="cover-inner">
+      <div class="cover-kicker">APPLE VARIETY &amp; MARKET REPORT · 2026</div>
+      <h1>瑞雪苹果<br><span>调研报告</span></h1>
+      <div class="cover-sub">品种、产地、口感、种植与市场的六部分简明读本</div>
+      <div class="pills">
+        <span class="pill">固定六部分结构</span>
+        <span class="pill">重要事实逐项标注</span>
+        <span class="pill">政府与高校资料优先</span>
+      </div>
+      <svg viewBox="0 0 240 330" aria-label="瑞雪苹果抽象插画">
+        <path d="M121 78c-3-24 8-45 32-60" fill="none" stroke="#5d6b54" stroke-width="7" stroke-linecap="round"/>
+        <path d="M129 55c27-25 61-17 71 4-27 18-54 18-71-4Z" fill="#739164"/>
+        <path d="M119 79c-19-24-61-33-88-5-39 40-22 150 45 207 24 20 45 20 64 1 66-64 80-166 38-204-25-23-61-14-79 10Z" fill="#c6da82"/>
+        <path d="M120 83c-14-15-36-20-54-10" fill="none" stroke="#a5be64" stroke-width="6" stroke-linecap="round"/>
+        <ellipse cx="80" cy="157" rx="26" ry="38" fill="#e4edb0" opacity=".66" transform="rotate(-18 80 157)"/>
+        <path d="M49 246c31 26 61 30 91 5" fill="none" stroke="#9eb566" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+      </svg>
+      <div class="cover-meta">
+        <b>调研对象</b>：瑞雪苹果<br>
+        <b>资料截止</b>：2026年12月14日<br>
+        <b>阅读提示</b>：正文仅设六个一级部分
+      </div>
+      <div class="cover-strip"></div>
+    </div>
+  </section>
+
+  <!-- 第 1 部分 -->
+  <section class="page">
+    <div class="head"><span>瑞雪苹果调研报告</span><span>01 · 品种部分</span></div>
+    <div class="part">PART 01</div>
+    <h2>品种部分</h2>
+    <p class="lead"><strong>瑞雪是一款以“晚熟、黄绿色、硬脆、香气明显”为核心识别点的国产苹果。</strong>它不是黄皮红富士，也不是单纯追求高糖的礼品果；其竞争力来自品种差异化、甜酸平衡和较长的销售窗口。</p>
+
+    <div class="stats">
+      <div class="stat"><b>2019</b><span>通过国家审定<sup>[1]</sup></span></div>
+      <div class="stat"><b>296 g</b><span>典型平均单果重<sup>[6]</sup></span></div>
+      <div class="stat"><b>16.0%</b><span>典型可溶性固形物<sup>[6]</sup></span></div>
+      <div class="stat"><b>10月下</b><span>主要成熟期<sup>[6]</sup></span></div>
+    </div>
+
+    <h3>品种身份</h3>
+    <table class="table">
+      <tr><th style="width:22%">项目</th><th>核查结果</th></tr>
+      <tr><td class="key">亲本</td><td>秦富1号 × 粉红女士<sup>[1][6]</sup></td></tr>
+      <tr><td class="key">选育单位</td><td>西北农林科技大学赵政阳教授团队<sup>[1]</sup></td></tr>
+      <tr><td class="key">审定过程</td><td>2015年通过陕西省审定，2019年通过国家审定；2017年另通过甘肃省林木良种审定。<sup>[1][6]</sup></td></tr>
+      <tr><td class="key">品种类型</td><td>优质、晚熟、黄色苹果；树体具短枝特性，早果、丰产，适应性广。<sup>[1]</sup></td></tr>
+    </table>
+
+    <h3>品质与外观</h3>
+    <table class="table">
+      <tr><th style="width:24%">维度</th><th>典型表现</th><th>消费者如何理解</th></tr>
+      <tr><td>果形与果面</td><td>圆柱形、端正高桩，果面光洁，黄色或黄绿色<sup>[1][6]</sup></td><td>黄绿色是成熟外观特征，不应简单等同于“没熟”。</td></tr>
+      <tr><td>果肉</td><td>黄白色、细脆、硬脆，风味浓郁<sup>[1][6]</sup></td><td>突出“脆”和“苹果香”，不是软面型。</td></tr>
+      <tr><td>甜酸</td><td>可溶性固形物16.0%、总糖12.10%、可滴定酸0.30%<sup>[6]</sup></td><td>甜度基础好，同时保留清爽酸味。</td></tr>
+      <tr><td>耐贮性</td><td>高校称“极耐贮藏”；技术资料称冷藏约8个月<sup>[1][6]</sup></td><td>有利于跨季销售；家庭存放仍需冷藏、防压伤。</td></tr>
+    </table>
+
+    <div class="callout">
+      <strong>本部分结论：</strong>瑞雪最有价值的不是单一“糖度高”，而是<strong>黄绿外观＋硬脆口感＋明显香气＋晚熟耐贮</strong>的组合。品种特点清楚，市场定位应突出风味和品质差异，而不是只讲“国产新品种”。<sup>[1][6]</sup>
+    </div>
+    <div class="callout warn small">
+      理化指标是典型值或试验样本值，会随产区、砧木、留果量、成熟度和年份变化，不能理解为每颗果子的保证值。
+    </div>
+    <div class="pageno">01</div>
+  </section>
+
+  <!-- 第 2 部分 -->
+  <section class="page">
+    <div class="head"><span>瑞雪苹果调研报告</span><span>02 · 主要产地</span></div>
+    <div class="part">PART 02</div>
+    <h2>主要产地</h2>
+    <p class="lead">瑞雪的产业化重心在<strong>黄土高原苹果优生区</strong>，陕西白水是选育示范与商品化的重要策源地，陕西淳化、甘肃陇东等地正在形成规模化基地，推广网络已扩展到9个省份。</p>
+
+    <table class="table">
+      <tr><th style="width:20%">产区</th><th>公开信息</th><th style="width:27%">产业角色</th></tr>
+      <tr><td class="key">陕西白水</td><td>2024年公开资料显示，“三瑞”在白水县推广7.2万亩；白水试验站是重要育种、示范和技术服务基地。<sup>[5]</sup></td><td>品种策源、苗木、示范园、商品化生产</td></tr>
+      <tr><td class="key">陕西淳化</td><td>2025年政府材料提出依托35万亩苹果基地推进瑞雪整县试点，五年内瑞雪面积目标突破10万亩。<sup>[3]</sup></td><td>区域公用品牌、标准化基地、高端渠道</td></tr>
+      <tr><td class="key">甘肃陇东</td><td>西北农林科技大学披露，灵台一经营主体建成1700亩瑞雪基地，2024年结果850亩，产果300万斤、销售收入1900万元。<sup>[2]</sup></td><td>黄土高原规模化商品果</td></tr>
+      <tr><td class="key">九省推广区</td><td>“三瑞”通过技术示范和高接换头等方式推广到9个省份，2024年合计面积60万亩。<sup>[2]</sup></td><td>从区域品种走向全国供给</td></tr>
+    </table>
+
+    <div class="split">
+      <div>
+        <h3>为什么集中在黄土高原</h3>
+        <p>西北农林科技大学指出，瑞雪在陕西、甘肃、山西等黄土高原苹果主产区栽培表现突出，适应性较广。<sup>[1]</sup>白水所在的渭北黄土高原光照、昼夜温差和干燥气候适合苹果糖分积累与果面形成；但具体品质仍取决于小气候与栽培管理。</p>
+        <div class="tags">
+          <span class="tag">陕西白水</span>
+          <span class="tag">陕西淳化</span>
+          <span class="tag">甘肃陇东</span>
+          <span class="tag">黄土高原</span>
+        </div>
+      </div>
+      <div class="card soft">
+        <h4>产地判断要点</h4>
+        <p>“核心产区”表示技术和产业基础较强，不等于所有果园品质相同。购买时应优先选择标注具体县区、采收期、等级和批次的产品。</p>
+      </div>
+    </div>
+
+    <h3>“三瑞”推广面积快速扩大</h3>
+    <div class="bars">
+      <div class="bar-row"><span>2019年</span><div class="track"><div class="fill" style="width:13.3%"></div></div><span>8万亩</span></div>
+      <div class="bar-row"><span>2024年</span><div class="track"><div class="fill" style="width:100%"></div></div><span>60万亩</span></div>
+      <p class="small muted" style="margin:5pt 0 0">“三瑞”合计口径，其中瑞雪约占75%。据此折算，2024年瑞雪对应面积约45万亩；这是研究折算值，不是官方单品统计。<sup>[2]</sup></p>
+    </div>
+
+    <div class="callout">
+      <strong>产地部分结论：</strong>瑞雪已经不再是单一试验站品种，而是形成了陕西为核心、甘肃等地协同、跨九省推广的供给网络。<sup>[2][3][5]</sup>下一阶段的关键，是把“产地优势”转化为稳定、可追溯的商品标准。
+    </div>
+    <div class="pageno">02</div>
+  </section>
+
+  <!-- 第 3 部分 -->
+  <section class="page">
+    <div class="head"><span>瑞雪苹果调研报告</span><span>03 · 口感特点</span></div>
+    <div class="part">PART 03</div>
+    <h2>口感特点</h2>
+    <p class="lead">瑞雪的核心口感可以概括为：<strong>第一口硬脆，随后甜味展开，酸味负责提亮，香气贯穿后段</strong>。它比“纯甜黄苹果”更有层次，但并非人人都能感受到大量汁水。</p>
+
+    <div class="split">
+      <div class="card">
+        <h4>脆</h4>
+        <p>肉质细脆、硬脆，咬开有清楚阻力，但不属于粗纤维的硬。<sup>[1][6]</sup></p>
+      </div>
+      <div class="card">
+        <h4>甜酸</h4>
+        <p>官方描述为“酸甜适口”；典型总糖12.10%、可滴定酸0.30%，整体偏甜但有酸味支撑。<sup>[1][6]</sup></p>
+      </div>
+      <div class="card">
+        <h4>香</h4>
+        <p>官方强调“风味浓郁、具独特香气”；2023年消费测评也认为香气突出。<sup>[1][7]</sup></p>
+      </div>
+      <div class="card">
+        <h4>汁水</h4>
+        <p>技术资料写“汁液多”，个别消费样品认为肉质紧密、汁水不算特别多。更稳妥的描述是“汁水中等至较多”。<sup>[6][7]</sup></p>
+      </div>
+    </div>
+
+    <h3>关键感官指标</h3>
+    <table class="table">
+      <tr><th style="width:27%">指标</th><th style="width:24%">典型表现</th><th>感官意义</th></tr>
+      <tr><td>可溶性固形物</td><td>约16.0%</td><td>糖味基础较好，但数值不等于绝对甜度。<sup>[6]</sup></td></tr>
+      <tr><td>消费测评糖度</td><td>某次样品17—18</td><td>说明成熟样品可以非常甜；仅代表当次样品。<sup>[7]</sup></td></tr>
+      <tr><td>总糖 / 有机酸</td><td>12.10% / 0.30%</td><td>甜感突出，同时保留清爽度。<sup>[6]</sup></td></tr>
+      <tr><td>单果重</td><td>约296克，最大339克</td><td>大果，入口满足感强，但果个大小与风味不必然正相关。<sup>[6]</sup></td></tr>
+      <tr><td>成熟期</td><td>10月中下旬</td><td>充分成熟有助于形成香气和甜酸平衡；过早采摘会削弱卖点。<sup>[6]</sup></td></tr>
+    </table>
+
+    <div class="split-wide">
+      <div class="callout note">
+        <strong>适合：</strong>喜欢硬脆、香气浓、甜中带酸、有品种辨识度的人；也适合礼赠和精品水果消费。
+      </div>
+      <div class="callout warn">
+        <strong>不一定适合：</strong>偏好软面、入口即化或追求极低价格的人。若只想要“爆汁”体验，也应先少量试吃。
+      </div>
+    </div>
+
+    <h3>现场挑选建议</h3>
+    <ul>
+      <li>接受黄绿或黄色果皮，不要把颜色深浅作为唯一成熟标准。<sup>[1][6]</sup></li>
+      <li>果面光洁、无明显压伤和霉点，果柄处洁净。</li>
+      <li>果实坚实、有自然苹果香；明显发软或香气寡淡时谨慎购买。</li>
+      <li>网购先选中规格试吃，再购买高溢价礼盒。</li>
+    </ul>
+
+    <div class="callout">
+      <strong>口感部分结论：</strong>瑞雪的“好吃”不是无酸纯甜，而是<strong>硬脆、香浓、甜酸有层次</strong>。这与公开品种描述一致，也与消费样品的正面反馈基本吻合。<sup>[1][6][7]</sup>
+    </div>
+    <div class="pageno">03</div>
+  </section>
+
+  <!-- 第 4 部分 -->
+  <section class="page">
+    <div class="head"><span>瑞雪苹果调研报告</span><span>04 · 种植特点</span></div>
+    <div class="part">PART 04</div>
+    <h2>种植特点</h2>
+    <p class="lead">瑞雪对种植者的主要吸引力是<strong>短枝、早果、丰产、晚熟和耐贮</strong>；主要风险则是扩种过快、采青抢价和不同果园管理水平造成的品质分化。</p>
+
+    <table class="table">
+      <tr><th style="width:24%">性状</th><th>公开资料</th><th style="width:28%">生产意义</th></tr>
+      <tr><td class="key">树体</td><td>短枝特性；树势中庸偏旺，萌芽率高，成枝力中等。<sup>[1][6]</sup></td><td>便于密植和简化管理，但仍需规范修剪。</td></tr>
+      <tr><td class="key">结果习性</td><td>早果、丰产性强；技术资料称一般定植后3—4年结果、5—6年盛果。<sup>[1][6]</sup></td><td>资金回收相对较快，也容易因追求产量而牺牲品质。</td></tr>
+      <tr><td class="key">产量</td><td>技术资料典型丰产水平约3000—4000 kg/亩；平台文章称管理良好时最高约8000斤。<sup>[6][8]</sup></td><td>是生产潜力，不是普通果园保证值。</td></tr>
+      <tr><td class="key">成熟与贮藏</td><td>生育期约180天，10月中下旬成熟；常温约5个月、冷藏约8个月。<sup>[1][6]</sup></td><td>有利于晚熟错峰和跨季销售，仍需预冷与冷链。</td></tr>
+      <tr><td class="key">适应与抗性</td><td>高校称适应性广；技术资料称抗病、抗逆性强于部分对照品种。<sup>[1][6]</sup></td><td>仍需在本地验证病虫害、越冬和裂果表现。</td></tr>
+    </table>
+
+    <h3>管理重点</h3>
+    <div class="split">
+      <div class="card">
+        <h4>适地试栽</h4>
+        <p>先在本地建立小面积对照园，验证果面、香气、糖酸、产量和采后表现，再决定是否大规模换种。</p>
+      </div>
+      <div class="card">
+        <h4>适期采收</h4>
+        <p>成熟期在10月中下旬<sup>[6]</sup>。提前采摘可能牺牲香气、甜酸平衡和耐贮性，不宜为抢早期高价而采青。</p>
+      </div>
+      <div class="card">
+        <h4>控产提质</h4>
+        <p>短枝、丰产并不代表留果越多越好。应通过疏花疏果稳定果个、糖度和次年花芽。</p>
+      </div>
+      <div class="card">
+        <h4>分级与冷链</h4>
+        <p>耐贮不等于耐粗暴运输。采后预冷、分级、防压伤与冷链，是兑现“硬脆”口感的关键。<sup>[1][6]</sup></p>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <strong>扩种风险：</strong>2024年“三瑞”推广面积已达60万亩，瑞雪占约75%。<sup>[2]</sup>面积增长会带来供给增加和同名不同质，新增种植者不能只用最高亩产、最高礼盒价做投资测算，应以当地商品果率、真实收购价和全成本为依据。<sup>[5][8]</sup>
+    </div>
+
+    <div class="callout">
+      <strong>种植部分结论：</strong>瑞雪具备较好的生产基础，但“容易丰产”不等于“容易种出高价果”。能否稳定形成香气、脆度、果面和规格，才是决定收益的核心。
+    </div>
+    <div class="pageno">04</div>
+  </section>
+
+  <!-- 第 5 部分 -->
+  <section class="page">
+    <div class="head"><span>瑞雪苹果调研报告</span><span>05 · 市场情况</span></div>
+    <div class="part">PART 05</div>
+    <h2>市场情况</h2>
+    <p class="lead">瑞雪已经进入规模化精品阶段：供给快速扩张，渠道向高端商超、电商礼盒和出口延伸，价格通常高于同文普通红富士。它更像<strong>黄绿色精品细分市场的主力</strong>，而不是短期全面替代红富士。</p>
+
+    <div class="stats">
+      <div class="stat"><b>60万亩</b><span>2024年“三瑞”面积<sup>[2]</sup></span></div>
+      <div class="stat"><b>75%</b><span>瑞雪面积占比<sup>[2]</sup></span></div>
+      <div class="stat"><b>8000万斤</b><span>2024年“三瑞”产量<sup>[2]</sup></span></div>
+      <div class="stat"><b>200万斤+</b><span>2024年首次出口<sup>[2]</sup></span></div>
+    </div>
+
+    <h3>公开价格样本</h3>
+    <div class="price-run">
+      <div class="price-node"><b>5—8元</b><span>2025年<br>陕西产区地头价</span></div>
+      <div class="arrow">→</div>
+      <div class="price-node"><b>约12元</b><span>2025年<br>白水企业电商价</span></div>
+      <div class="arrow">→</div>
+      <div class="price-node"><b>最高约20元</b><span>2024年<br>礼盒精选单果</span></div>
+    </div>
+    <p class="small muted">三个数字对应不同年份、地区和商品等级，不能简单视为同一颗苹果的渠道加价。2025年同一报道中，红富士电商样本约5元/斤。<sup>[4][5][8]</sup></p>
+
+    <h3>渠道与消费场景</h3>
+    <table class="table">
+      <tr><th style="width:20%">渠道</th><th>公开信息</th><th style="width:28%">作用</th></tr>
+      <tr><td class="key">高端商超</td><td>淳化苹果产业材料披露进入盒马鲜生、山姆等渠道，覆盖超千家终端。<sup>[3]</sup></td><td>建立品质形象和中高价格锚点</td></tr>
+      <tr><td class="key">电商与直播</td><td>官方商城、主流电商、抖音和快手直播共同推动销售；2024年淳化苹果电商销售额突破3亿元。<sup>[3]</sup></td><td>扩大触达，也放大品质口碑风险</td></tr>
+      <tr><td class="key">跨区域与出口</td><td>“三瑞”2024年首次出口200多万斤；淳化材料另披露冷链专线与国际市场布局。<sup>[2][3]</sup></td><td>消化增量、提升品牌天花板</td></tr>
+    </table>
+    <p class="small muted">淳化政府材料中的渠道与电商数据来自当地苹果产业语境，不能全部等同于全国瑞雪单品数据。<sup>[3]</sup></p>
+
+    <h3>竞争判断</h3>
+    <div class="swot">
+      <div class="swot-box"><h4>优势</h4>黄绿色差异化、香气和硬脆口感、晚熟耐贮、自主品种与高校背书。<sup>[1][6]</sup></div>
+      <div class="swot-box"><h4>机会</h4>精品商超、家庭品质消费、礼赠、电商和出口均需要国产差异化品种。<sup>[2][3]</sup></div>
+      <div class="swot-box"><h4>挑战</h4>红富士是强价格锚点；黄色高端品种竞争增加；消费者仍需理解黄绿色不等于未熟。<sup>[4]</sup></div>
+      <div class="swot-box"><h4>风险</h4>采青、混级、以次充好和扩种过快，可能损害复购与价格体系。</div>
+    </div>
+
+    <div class="callout">
+      <strong>市场部分结论：</strong>瑞雪具备继续增长的基础，但未来竞争不再是“有没有这个品种”，而是“能否稳定交付好吃的果子”。同等级比较下，它需要用香气、脆度和品质一致性来支撑对普通红富士的溢价。<sup>[4][8]</sup>
+    </div>
+    <div class="pageno">05</div>
+  </section>
+
+  <!-- 第 6 部分 -->
+  <section class="page">
+    <div class="head"><span>瑞雪苹果调研报告</span><span>06 · 资料来源</span></div>
+    <div class="part">PART 06</div>
+    <h2>资料来源</h2>
+    <p class="small muted">检索与核验日期：2026年12月14日。优先使用政府、高校和产业主管部门资料；行业技术文章、平台行情和消费测评作为补充。市场数据是公开样本，不是全国统计均价。</p>
+
+    <ol class="references">
+      <li><span class="level a">A</span><strong>西北农林科技大学（2019-07-08）</strong>：《喜讯！“瑞阳”“瑞雪”苹果新品种通过国审》。用于亲本、审定、短枝、早果、丰产、风味与耐贮性。<br><a href="https://news.nwsuaf.edu.cn/xnxw/90788.htm">https://news.nwsuaf.edu.cn/xnxw/90788.htm</a></li>
+      <li><span class="level a">A</span><strong>西北农林科技大学（2025-06-18）</strong>：《“三瑞”金果压枝低！60万亩中国芯苹果织就富民图》。用于推广面积、瑞雪占比、产量、出口、标准和产业案例。<br><a href="https://news.nwsuaf.edu.cn/mtwx/6a5e8ac737a8479d913d50c4c0f82b28.htm">https://news.nwsuaf.edu.cn/mtwx/6a5e8ac737a8479d913d50c4c0f82b28.htm</a></li>
+      <li><span class="level a">A</span><strong>咸阳市人民政府（2025-09-30）</strong>：《淳化全面推进瑞雪苹果产业提质增效》。用于淳化基地、品牌、商超、电商、冷链和出口布局。<br><a href="https://www.xianyang.gov.cn/zzms/zzxqdt/202509/t20250930_2020644.html">https://www.xianyang.gov.cn/zzms/zzxqdt/202509/t20250930_2020644.html</a></li>
+      <li><span class="level a">A</span><strong>白水县人民政府（2025-03-21）</strong>：《白水苹果日销万斤 电商促销助力增收》。用于瑞雪约12元/斤、同文红富士约5元/斤的销售样本。<br><a href="https://www.baishui.gov.cn/zjbs/mytc/1902890332913111041.html">https://www.baishui.gov.cn/zjbs/mytc/1902890332913111041.html</a></li>
+      <li><span class="level a">A</span><strong>渭南市农业农村局（2024-04-02）</strong>：《一枚果，托起黄土地的振兴梦》。用于白水“三瑞”推广、平均价格和优质礼盒收益案例。<br><a href="https://nyncj.weinan.gov.cn/xwzx/nyxw/1775355463590293506.html">https://nyncj.weinan.gov.cn/xwzx/nyxw/1775355463590293506.html</a></li>
+      <li><span class="level b">B</span><strong>搜狐农业技术文章（2024-12-02）</strong>：《新优苹果品种介绍｜瑞雪》。用于单果重、糖酸、果形、成熟期、树势和贮藏期的详细技术整理。属行业二次资料。<br><a href="https://news.sohu.com/a/832380271_121106869">https://news.sohu.com/a/832380271_121106869</a></li>
+      <li><span class="level c">C</span><strong>新浪新闻（2023-11-23）</strong>：《苹果新势力，瑞阳、瑞雪、瑞香红测评》。用于17—18糖度、香气、硬脆和汁水反馈；仅代表当次样品。<br><a href="https://k.sina.cn/article_1659760135_62edee0702001jfrc.html">https://k.sina.cn/article_1659760135_62edee0702001jfrc.html</a></li>
+      <li><span class="level b">B</span><strong>搜狐 / 一亩田（2025-11-13）</strong>：《地头价8元，亩产达60000元！维纳斯、瑞雪、鲁丽……哪个苹果新品种最有潜力？》。用于陕西产区地头收购价与亩收益的平台观察。<br><a href="https://news.sohu.com/a/954032089_121124376">https://news.sohu.com/a/954032089_121124376</a></li>
+    </ol>
+
+    <h3>数据口径</h3>
+    <table class="table">
+      <tr><th style="width:25%">数据类型</th><th>使用方式</th></tr>
+      <tr><td class="key">品种性状</td><td>用于描述来源、外观、口感、成熟期与耐贮性的典型表现，不代表每颗果子的保证值。</td></tr>
+      <tr><td class="key">“三瑞”数据</td><td>指瑞雪、瑞阳、瑞香红合计。报告中仅在明确说明后，依据瑞雪75%占比做面积折算。</td></tr>
+      <tr><td class="key">市场价格</td><td>均标注年份、地区和渠道；不把地头价、电商价、礼盒单果价混为同一口径。</td></tr>
+      <tr><td class="key"> SWOT 判断</td><td>竞争优势、机会和风险均为报告基于公开事实形成的分析，不是官方排名或预测。</td></tr>
+    </table>
+
+    <div class="footer-note">
+      编制说明：本报告为公开资料调研稿，不构成种植投资或购买收益承诺。种植决策应结合本地试栽、成本、劳动力和渠道合同；价格判断应坚持同等级、同规格、同时间比较。
+    </div>
+    <div class="pageno">06</div>
+  </section>
+
+</body>
+</html>
